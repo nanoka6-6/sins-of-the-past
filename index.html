@@ -78,7 +78,7 @@
       }
       .hero-genre {
         font-size: clamp(0.72rem, 2.6vw, 0.9rem);
-        letter-spacing: 0.5em; text-indent: 0.5em;
+        letter-spacing: 0.38em; text-indent: 0.38em;
         color: var(--paper);
         text-shadow: 0 1px 10px rgba(0,0,0,0.9);
         margin: 0;
@@ -91,7 +91,7 @@
       .hero-catch {
         font-size: clamp(1.02rem, 4.4vw, 1.6rem);
         font-weight: 600;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.1em;
         margin: 0 0 1.1rem;
         text-shadow: 0 2px 14px rgba(0,0,0,0.95), 0 0 34px rgba(0,0,0,0.8);
       }
@@ -144,6 +144,16 @@
         width: 1px; height: 52px;
         background: linear-gradient(to bottom, var(--gold), transparent);
         animation: drip 2.6s ease-in-out infinite;
+      }
+      /* Phone widths: drop the tracking on the Japanese hero lines.
+         Wide letter-spacing makes Android's font renderer detach the
+         dakuten / handakuten marks from their base kana in these lines,
+         so the genre line and catch copy use (near-)natural spacing on
+         small screens while keeping the Mincho face, colour and layout. */
+      @media (max-width: 640px) {
+        .hero-genre { letter-spacing: 0.16em; text-indent: 0.16em; }
+        .hero-catch { letter-spacing: 0.02em; }
+        .hero-sub { letter-spacing: 0; }
       }
       @keyframes drip { 0%,100% { transform: scaleY(0.55); transform-origin: top; opacity: .5;} 50% { transform: scaleY(1); opacity: 1;} }
 
